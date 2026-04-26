@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Violette | الوجبات</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Flatpickr Date Picker Library -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        /* Additional styles for meal images inside details */
+        .meal-image-detail {
+            text-align: center;
+            margin: 15px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(0,0,0,0.25);
+            padding: 10px;
+        }
+        .meal-image-detail img {
+            width: 100%;
+            max-height: 200px;
+            min-height: 160px;
+            object-fit: cover;
+            border-radius: 16px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .meal-image-detail img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        .details-content {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 20px;
+        }
+        .details-content strong {
+            color: #d4af37;
+        }
+        .details-content i {
+            color: #d4af37;
+            margin-left: 8px;
+        }
+        /* Date picker styling */
+        .flatpickr-calendar {
+            background: #2d1a4e !important;
+            border: 1px solid #d4af37 !important;
+            border-radius: 20px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+        }
+        .flatpickr-day.selected, .flatpickr-day.selected:hover {
+            background: #d4af37 !important;
+            border-color: #d4af37 !important;
+            color: #1a0b2e !important;
+        }
+        .flatpickr-day.today {
+            border-color: #d4af37 !important;
+            color: #d4af37 !important;
+        }
+        .flatpickr-months .flatpickr-prev-month, 
+        .flatpickr-months .flatpickr-next-month {
+            color: #d4af37 !important;
+        }
+        .flatpickr-current-month .flatpickr-monthDropdown-months,
+        .flatpickr-current-month input.cur-year {
+            color: #f0e6ff !important;
+        }
+        .date-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .date-input-wrapper input {
+            flex: 1;
+            padding-left: 50px;
+        }
+        .date-picker-btn {
+            position: absolute;
+            left: 10px;
+            background: #d4af37;
+            border: none;
+            color: #1a0b2e;
+            padding: 8px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .date-picker-btn:hover {
+            background: #f3e5ab;
+            transform: scale(1.02);
+        }
+        @media (max-width: 480px) {
+            .meal-image-detail img {
+                max-height: 130px;
+            }
+            .date-picker-btn {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>La Violette</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="AboutUs.html"><i class="fas fa-champagne-glasses"></i> من نحن</a></li>
+                <li><a href="Meals.html" class="active"><i class="fas fa-plate-wheat"></i> الوجبات</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="meals-page">
+        <div class="meals-header">
+            <h1><i class="fas fa-utensils"></i> قائمة الطعام</h1>
+            <p>اكتشف أشهى الأطباق التي أعددناها لك</p>
+        </div>
+
+        <div class="meals-grid">
+            <!-- وجبة 1: سمك بوري مشوي - باستخدام الصورة المرفقة -->
+            <div class="meal-card">
+                <div class="meal-badge">SF-001</div>
+                <div class="meal-icon"><i class="fas fa-fish"></i></div>
+                <h3>سمك بوري مشوي</h3>
+                <p class="meal-desc">لشخصين - مشوي على الفحم</p>
+                <p class="meal-price">110,000 <span>ل.س</span></p>
+                <div class="meal-actions">
+                    <label class="checkbox-custom">
+                        <input type="checkbox" class="meal-select" data-code="SF-001" data-price="110000">
+                        <span class="checkmark"></span>
+                        <span>اختيار</span>
+                    </label>
+                    <button class="details-btn" data-id="1"><i class="fas fa-info-circle"></i> التفاصيل</button>
+                </div>
+                <div class="meal-details" id="details-1" style="display:none;">
+                    <div class="details-content">
+                        <div class="meal-image-detail">
+                            <!-- صورة سمك بوري مشوي (تم تغييرها حسب طلبك) -->
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcYeAZpIdguzJ9c05p7iq11o5M2B9Uyd4OOw&s" >
+                        </div>
+                        <p><i class="fas fa-globe"></i> <strong>المطبخ:</strong> المصري</p>
+                        <p><i class="fas fa-tag"></i> <strong>التصنيف:</strong> مأكولات بحرية</p>
+                        <p><i class="fas fa-list"></i> <strong>المكونات:</strong></p>
+                        <ul>
+                            <li>سمك بوري أحمر طازج</li>
+                            <li>أوريجان وفلفل أسود</li>
+                            <li>زيت زيتون وثوم</li>
+                            <li>ليمون وعصير ليمون</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- وجبة 2: كبسة دجاج -->
+            <div class="meal-card">
+                <div class="meal-badge">SF-002</div>
+                <div class="meal-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <h3>كبسة دجاج</h3>
+                <p class="meal-desc">دجاج على الفحم مع أرز بسمتي</p>
+                <p class="meal-price">95,000 <span>ل.س</span></p>
+                <div class="meal-actions">
+                    <label class="checkbox-custom">
+                        <input type="checkbox" class="meal-select" data-code="SF-002" data-price="95000">
+                        <span class="checkmark"></span>
+                        <span>اختيار</span>
+                    </label>
+                    <button class="details-btn" data-id="2"><i class="fas fa-info-circle"></i> التفاصيل</button>
+                </div>
+                <div class="meal-details" id="details-2" style="display:none;">
+                    <div class="details-content">
+                        <div class="meal-image-detail">
+                            <img src="https://images.pexels.com/photos/1082343/pexels-photo-1082343.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كبسة دجاج سعودية">
+                        </div>
+                        <p><i class="fas fa-globe"></i> <strong>المطبخ:</strong> السعودي</p>
+                        <p><i class="fas fa-tag"></i> <strong>التصنيف:</strong> أرز ودجاج</p>
+                        <p><i class="fas fa-list"></i> <strong>المكونات:</strong> دجاج، أرز بسمتي، لوز، زبيب، بهارات كبسة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- وجبة 3: شاورما دجاج -->
+            <div class="meal-card">
+                <div class="meal-badge">SF-003</div>
+                <div class="meal-icon"><i class="fas fa-bread-slice"></i></div>
+                <h3>شاورما دجاج</h3>
+                <p class="meal-desc">شاورما مع صلصة خاصة</p>
+                <p class="meal-price">75,000 <span>ل.س</span></p>
+                <div class="meal-actions">
+                    <label class="checkbox-custom">
+                        <input type="checkbox" class="meal-select" data-code="SF-003" data-price="75000">
+                        <span class="checkmark"></span>
+                        <span>اختيار</span>
+                    </label>
+                    <button class="details-btn" data-id="3"><i class="fas fa-info-circle"></i> التفاصيل</button>
+                </div>
+                <div class="meal-details" id="details-3" style="display:none;">
+                    <div class="details-content">
+                        <div class="meal-image-detail">
+                            <img src="https://images.pexels.com/photos/2983098/pexels-photo-2983098.jpeg?auto=compress&cs=tinysrgb&w=600" alt="شاورما دجاج سورية">
+                        </div>
+                        <p><i class="fas fa-globe"></i> <strong>المطبخ:</strong> السوري</p>
+                        <p><i class="fas fa-tag"></i> <strong>التصنيف:</strong> شاورما</p>
+                        <p><i class="fas fa-list"></i> <strong>المكونات:</strong> دجاج متبل، خبز عربي، ثومية، مخلل، بطاطا مقلية</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- وجبة 4: مشاوي بحرية - باستخدام الصورة الجديدة من تويتر -->
+            <div class="meal-card">
+                <div class="meal-badge">SF-004</div>
+                <div class="meal-icon"><i class="fas fa-water"></i></div>
+                <h3>مشاوي بحرية</h3>
+                <p class="meal-desc">تشكيلة بحرية مشكلة</p>
+                <p class="meal-price">130,000 <span>ل.س</span></p>
+                <div class="meal-actions">
+                    <label class="checkbox-custom">
+                        <input type="checkbox" class="meal-select" data-code="SF-004" data-price="130000">
+                        <span class="checkmark"></span>
+                        <span>اختيار</span>
+                    </label>
+                    <button class="details-btn" data-id="4"><i class="fas fa-info-circle"></i> التفاصيل</button>
+                </div>
+                <div class="meal-details" id="details-4" style="display:none;">
+                    <div class="details-content">
+                        <div class="meal-image-detail">
+                            <!-- صورة مشاوي بحرية جديدة من الرابط المطلوب -->
+                            <img src="https://pbs.twimg.com/media/Eo-9yARW8AEVKN5.jpg" alt="مشاوي بحرية فاخرة" onerror="this.onerror=null; this.src='https://images.pexels.com/photos/3409014/pexels-photo-3409014.jpeg?auto=compress&cs=tinysrgb&w=600';">
+                        </div>
+                        <p><i class="fas fa-globe"></i> <strong>المطبخ:</strong> المتوسطي</p>
+                        <p><i class="fas fa-tag"></i> <strong>التصنيف:</strong> مأكولات بحرية</p>
+                        <p><i class="fas fa-list"></i> <strong>المكونات:</strong> جمبري، كالماري، سمك فيليه، صوص الليمون</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- وجبة 5: فاهيتا دجاج - باستخدام الصورة الجديدة -->
+            <div class="meal-card">
+                <div class="meal-badge">SF-005</div>
+                <div class="meal-icon"><i class="fas fa-pepper-hot"></i></div>
+                <h3>فاهيتا دجاج</h3>
+                <p class="meal-desc">فاهيتا حارة مع خبز تورتيلا</p>
+                <p class="meal-price">55,000 <span>ل.س</span></p>
+                <div class="meal-actions">
+                    <label class="checkbox-custom">
+                        <input type="checkbox" class="meal-select" data-code="SF-005" data-price="55000">
+                        <span class="checkmark"></span>
+                        <span>اختيار</span>
+                    </label>
+                    <button class="details-btn" data-id="5"><i class="fas fa-info-circle"></i> التفاصيل</button>
+                </div>
+                <div class="meal-details" id="details-5" style="display:none;">
+                    <div class="details-content">
+                        <div class="meal-image-detail">
+                            <!-- صورة فاهيتا دجاج جديدة من الرابط المطلوب -->
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdLBSvA7Mvr8HF-bexjw-0NPuRzBw_ozcdPQ&s" alt="فاهيتا دجاج مكسيكية" onerror="this.onerror=null; this.src='https://images.pexels.com/photos/10598089/pexels-photo-10598089.jpeg?auto=compress&cs=tinysrgb&w=600';">
+                        </div>
+                        <p><i class="fas fa-globe"></i> <strong>المطبخ:</strong> المكسيكي</p>
+                        <p><i class="fas fa-tag"></i> <strong>التصنيف:</strong> فاهيتا</p>
+                        <p><i class="fas fa-list"></i> <strong>المكونات:</strong> دجاج، فليفلة، بصل، توابل مكسيكية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="proceed-container">
+            <button id="proceedBtn" class="btn-proceed"><i class="fas fa-shopping-cart"></i> متابعة الطلب</button>
+        </div>
+
+        <div id="orderForm" class="order-form" style="display:none;">
+            <h2><i class="fas fa-file-invoice"></i> نموذج الطلب</h2>
+            <form id="customerForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> الاسم الكامل (بالإنجليزية فقط)</label>
+                    <input type="text" id="fullName" placeholder="John Smith">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-building-columns"></i> رقم الحساب المصرفي (6 خانات)</label>
+                    <input type="text" id="bankAccount" maxlength="6" placeholder="055555">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> تاريخ الطلب</label>
+                        <div class="date-input-wrapper">
+                            <input type="text" id="orderDate" placeholder="اختر التاريخ" readonly>
+                            <button type="button" id="datePickerBtn" class="date-picker-btn">
+                                <i class="fas fa-calendar-alt"></i> اختيار تاريخ
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-mobile-alt"></i> رقم الموبايل (MTN/Syriatel)</label>
+                        <input type="text" id="mobile" placeholder="09xxxxxxxx">
+                    </div>
+                </div>
+                <button type="button" id="submitOrder" class="btn-submit"><i class="fas fa-check-circle"></i> إرسال الطلب</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-crown"></i>
+                <span>La Violette</span>
+                <p>حيث الرفاهية تلتقي الذوق</p>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2025 La Violette Restaurant. جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(function() {
+            // ========== Mobile Navigation Toggle ==========
+            $('.nav-toggle').click(function() {
+                $('.nav-links').toggleClass('active');
+            });
+            $('.nav-links a').click(function() {
+                $('.nav-links').removeClass('active');
+            });
+            
+            // ========== Mouse Glow Effect ==========
+            $(document).mousemove(function(e) {
+                $('.cursor-glow').css({
+                    left: e.pageX,
+                    top: e.pageY
+                });
+            });
+            
+            // ========== Initialize Flatpickr Date Picker ==========
+            const datePicker = flatpickr("#orderDate", {
+                dateFormat: "d-m-Y",
+                locale: {
+                    firstDayOfWeek: 1,
+                    weekdays: {
+                        shorthand: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
+                        longhand: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
+                    },
+                    months: {
+                        shorthand: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                        longhand: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+                    }
+                },
+                onChange: function(selectedDates, dateStr, instance) {
+                    $('#orderDate').val(dateStr);
+                }
+            });
+            
+            // Open date picker when clicking the button
+            $('#datePickerBtn').click(function() {
+                datePicker.open();
+            });
+            
+            // ========== Toggle Meal Details with Images ==========
+            $('.details-btn').click(function() {
+                let mealId = $(this).data('id');
+                let detailsPanel = $('#details-' + mealId);
+                let button = $(this);
+                
+                detailsPanel.slideToggle(300, function() {
+                    if (detailsPanel.is(':visible')) {
+                        button.html('<i class="fas fa-times-circle"></i> إخفاء');
+                        button.css({
+                            'background': '#d4af37',
+                            'color': '#1a0b2e'
+                        });
+                        // Smooth scroll to image when opening
+                        let mealImage = detailsPanel.find('.meal-image-detail img');
+                        if (mealImage.length && $(window).width() > 768) {
+                            $('html, body').animate({
+                                scrollTop: detailsPanel.offset().top - 100
+                            }, 400);
+                        }
+                    } else {
+                        button.html('<i class="fas fa-info-circle"></i> التفاصيل');
+                        button.css({
+                            'background': 'transparent',
+                            'color': '#d4af37'
+                        });
+                    }
+                });
+            });
+            
+            // ========== Highlight Selected Meal Card ==========
+            function updateCardHighlight() {
+                $('.meal-card').each(function() {
+                    let checkbox = $(this).find('.meal-select');
+                    if (checkbox.is(':checked')) {
+                        $(this).css({
+                            'border': '2px solid #d4af37',
+                            'box-shadow': '0 0 20px rgba(212, 175, 55, 0.3)'
+                        });
+                    } else {
+                        $(this).css({
+                            'border': '1px solid rgba(212, 175, 55, 0.2)',
+                            'box-shadow': 'none'
+                        });
+                    }
+                });
+            }
+            
+            $('.meal-select').on('change', function() {
+                updateCardHighlight();
+            });
+            
+            // ========== Proceed Button ==========
+            $('#proceedBtn').click(function() {
+                let selectedMeals = [];
+                $('.meal-select:checked').each(function() {
+                    selectedMeals.push({
+                        code: $(this).data('code'),
+                        price: parseInt($(this).data('price'))
+                    });
+                });
+                
+                if (selectedMeals.length === 0) {
+                    alert('⚠️ تنبيه\n\nالرجاء اختيار وجبة واحدة على الأقل قبل المتابعة');
+                    return;
+                }
+                
+                sessionStorage.setItem('selectedMeals', JSON.stringify(selectedMeals));
+                $('#orderForm').slideDown(500);
+                $('html, body').animate({
+                    scrollTop: $('#orderForm').offset().top - 80
+                }, 600);
+            });
+            
+            // ========== Form Validation & Submit ==========
+            $('#submitOrder').click(function() {
+                let fullName = $('#fullName').val().trim();
+                let bankAccount = $('#bankAccount').val().trim();
+                let orderDate = $('#orderDate').val().trim();
+                let mobile = $('#mobile').val().trim();
+                
+                let isValid = true;
+                let errors = [];
+                
+                // Name validation
+                let namePattern = /^[A-Za-z]+ [A-Za-z]+$/;
+                if (!namePattern.test(fullName)) {
+                    errors.push('❌ الاسم الكامل: يجب أن يكون باللغة الإنجليزية مع مسافة واحدة (مثال: John Smith)');
+                    isValid = false;
+                }
+                
+                // Bank account validation
+                let bankPattern = /^[0-9]{6}$/;
+                if (!bankPattern.test(bankAccount)) {
+                    errors.push('❌ رقم الحساب المصرفي: يجب أن يكون 6 خانات رقمية بالضبط');
+                    isValid = false;
+                }
+                
+                // Date validation
+                let datePattern = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-([0-9]{4})$/;
+                if (!datePattern.test(orderDate)) {
+                    errors.push('❌ تاريخ الطلب: الرجاء اختيار تاريخ صحيح باستخدام زر اختيار التاريخ');
+                    isValid = false;
+                } else {
+                    let parts = orderDate.split('-');
+                    let day = parseInt(parts[0], 10);
+                    let month = parseInt(parts[1], 10);
+                    let year = parseInt(parts[2], 10);
+                    let dateObj = new Date(year, month - 1, day);
+                    let isValidDate = (dateObj.getDate() === day) && 
+                                      (dateObj.getMonth() === month - 1) && 
+                                      (dateObj.getFullYear() === year);
+                    if (!isValidDate || year < 1900 || year > 2100) {
+                        errors.push('❌ تاريخ الطلب: التاريخ غير صحيح');
+                        isValid = false;
+                    }
+                }
+                
+                // Mobile validation
+                let mobileMTN = /^09[0-9]{8}$/;
+                let mobileSyriatel = /^095[0-9]{7}$/;
+                if (!mobileMTN.test(mobile) && !mobileSyriatel.test(mobile)) {
+                    errors.push('❌ رقم الموبايل: يجب أن يكون تابعاً لـ MTN (09xxxxxxxx) أو Syriatel (095xxxxxx)');
+                    isValid = false;
+                }
+                
+                if (!isValid) {
+                    alert('❌ أخطاء في الإدخال\n\n' + errors.join('\n'));
+                    return;
+                }
+                
+                // Generate invoice
+                let selectedMeals = JSON.parse(sessionStorage.getItem('selectedMeals'));
+                let total = 0;
+                let mealList = [];
+                
+                for (let i = 0; i < selectedMeals.length; i++) {
+                    total += selectedMeals[i].price;
+                    mealList.push(`🍽️ ${selectedMeals[i].code} - ${selectedMeals[i].price.toLocaleString()} ل.س`);
+                }
+                
+                let tax = total * 0.10;
+                let netTotal = total - tax;
+                
+                let invoice = '';
+                invoice += '═'.repeat(45) + '\n';
+                invoice += '         🧾 LA VIOLETTE 🧾\n';
+                invoice += '═'.repeat(45) + '\n\n';
+                invoice += '📋 الوجبات المختارة:\n';
+                invoice += mealList.join('\n') + '\n\n';
+                invoice += '─'.repeat(45) + '\n';
+                invoice += `💰 المجموع الإجمالي: ${total.toLocaleString()} ل.س\n`;
+                invoice += `🧾 الضريبة (10%): ${tax.toLocaleString()} ل.س\n`;
+                invoice += `🏷️ المبلغ الصافي: ${netTotal.toLocaleString()} ل.س\n`;
+                invoice += '─'.repeat(45) + '\n\n';
+                invoice += `👤 ${fullName}\n`;
+                invoice += `📅 ${orderDate}\n`;
+                invoice += `📱 ${mobile}\n\n`;
+                invoice += '🙏 شكراً لاختياركم La Violette!\n';
+                invoice += '═'.repeat(45);
+                
+                alert(invoice);
+                
+                // Reset form
+                $('#customerForm')[0].reset();
+                $('#orderDate').val('');
+                $('#orderForm').slideUp();
+                $('.meal-select').prop('checked', false);
+                updateCardHighlight();
+                
+                // Reset details buttons
+                $('.details-btn').each(function() {
+                    let id = $(this).data('id');
+                    $('#details-' + id).hide();
+                    $(this).html('<i class="fas fa-info-circle"></i> التفاصيل');
+                    $(this).css({
+                        'background': 'transparent',
+                        'color': '#d4af37'
+                    });
+                });
+                
+                sessionStorage.removeItem('selectedMeals');
+            });
+        });
+    </script>
+</body>
+</html>
